@@ -1,8 +1,8 @@
 import { imageUrl, initials } from "@/lib/format";
 import type { Phase } from "@/lib/competitions";
 
-/** Kolam-inspired geometric mandala mark for PhotoFest. */
-export function KolamMark({ className = "h-7 w-7" }: { className?: string }) {
+/** Geometric aperture/frame mark for PhotoFest. */
+export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
       <path d="M24 4c3 6 9 6 14 4-2 5-2 11 4 14-6 3-6 9-4 14-5-2-11-2-14 4-3-6-9-6-14-4 2-5 2-11-4-14 6-3 6-9 4-14 5 2 11 2 14-4Z" />

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, HeartHandshake, Images, LayoutDashboard, LogOut, Trophy } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
-import { KolamMark } from "./brand";
+import { BrandMark } from "./brand";
 import { useT } from "./i18n-provider";
 import { LanguageSwitcher } from "./site-nav";
 
@@ -27,7 +27,7 @@ export function AdminNav() {
     <aside className="kolam-dots-light bg-navy-deep text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
       <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-5 lg:pt-6 lg:pb-5">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <KolamMark className="h-7 w-7 text-marigold" />
+          <BrandMark className="h-7 w-7 text-marigold" />
           <span className="font-display text-xl font-semibold">PhotoFest</span>
           <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase">{t("nav.admin")}</span>
         </Link>

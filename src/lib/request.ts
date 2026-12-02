@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { createHash } from "node:crypto";
 
-export const VISITOR_COOKIE = "kolam_vid";
+export const VISITOR_COOKIE = "photo_vid";
 const VISITOR_RE = /^[A-Za-z0-9_-]{20,64}$/;
 
 /** First hop of X-Forwarded-For. Deploy behind a proxy that sets this header. */
@@ -14,7 +14,7 @@ export async function getClientIp() {
 /** IPs are never stored raw; only a salted hash is kept for abuse detection. */
 export const hashIp = (ip: string) =>
   createHash("sha256")
-    .update(`${process.env.AUTH_SECRET ?? "kolam"}:${ip}`)
+    .update(`${process.env.AUTH_SECRET ?? "photofest"}:${ip}`)
     .digest("hex")
     .slice(0, 32);
 

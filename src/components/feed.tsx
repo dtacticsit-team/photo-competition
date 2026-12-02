@@ -157,7 +157,7 @@ export function SharePanel({ url, text }: { url: string; text: string }) {
   );
 }
 
-export function KolamCard({ item, eager = false }: { item: FeedItem; eager?: boolean }) {
+export function PhotoCard({ item, eager = false }: { item: FeedItem; eager?: boolean }) {
   const t = useT();
   const alt = item.title ? `${item.title} — ${item.userName}` : t("feed.imageAlt", { name: item.userName });
   return (
@@ -249,7 +249,7 @@ export function Feed({ initialItems, initialHasMore, competitionId, narrow = fal
     <div>
       <div className={`grid gap-3 sm:grid-cols-2 sm:gap-4 ${narrow ? "" : "lg:grid-cols-3 xl:grid-cols-4"}`}>
         {items.map((item, i) => (
-          <KolamCard key={item.id} item={item} eager={i < 2} />
+          <PhotoCard key={item.id} item={item} eager={i < 2} />
         ))}
       </div>
       {failed && (

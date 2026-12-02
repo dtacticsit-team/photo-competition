@@ -1,6 +1,6 @@
 // Creates (or updates) the competition-creator admin account from .env.
 //
-//   ADMIN_EMAIL=admin@kolam.test
+//   ADMIN_EMAIL=admin@photofest.test
 //   ADMIN_PASSWORD=your-strong-password      (min 8 characters)
 //
 // Run once after `npx drizzle-kit push`, and again any time you change the

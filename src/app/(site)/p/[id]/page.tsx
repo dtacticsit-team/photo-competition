@@ -22,7 +22,7 @@ async function load(id: string) {
   return item ?? null;
 }
 
-/** Open Graph tags so WhatsApp / Facebook show the Kolam as a rich preview. */
+/** Open Graph tags so WhatsApp / Facebook show the photograph as a rich preview. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const item = await load(id);

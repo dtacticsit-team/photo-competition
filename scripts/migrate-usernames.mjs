@@ -32,8 +32,8 @@ const RESERVED = new Set([
   "help",
   "image",
   "images",
-  "kolam",
-  "kolamfest",
+  "photo",
+  "photofest",
   "login",
   "logout",
   "moderator",
@@ -63,9 +63,9 @@ function normalizeName(name) {
     .replace(/^_+|_+$/g, "")
     .replace(/_{2,}/g, "_");
 
-  if (base.length < 3) base = "kolam_artist";
+  if (base.length < 3) base = "photographer";
   if (base.length > 18) base = base.slice(0, 18).replace(/_+$/, "");
-  if (base.length < 3) base = "kolam_artist";
+  if (base.length < 3) base = "photographer";
   if (RESERVED.has(base)) base = `${base}_artist`;
   return base;
 }

@@ -1,14 +1,14 @@
 import { processLifecycle } from "./competitions";
 
 const INTERVAL_MS = 30_000;
-const g = globalThis as typeof globalThis & { __kolamScheduler?: NodeJS.Timeout };
+const g = globalThis as typeof globalThis & { __photoScheduler?: NodeJS.Timeout };
 
 /**
  * In-process worker for a single Next.js server process. Each tick is
  * idempotent, so restarts or overlapping runs cannot double-process results.
  */
 export function startScheduler() {
-  if (g.__kolamScheduler) return;
+  if (g.__photoScheduler) return;
   const tick = async () => {
     try {
       const closed = await processLifecycle();
@@ -17,7 +17,7 @@ export function startScheduler() {
       console.error("[scheduler] lifecycle tick failed", err);
     }
   };
-  g.__kolamScheduler = setInterval(tick, INTERVAL_MS);
-  g.__kolamScheduler.unref();
+  g.__photoScheduler = setInterval(tick, INTERVAL_MS);
+  g.__photoScheduler.unref();
   void tick();
 }

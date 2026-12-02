@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Award, Home, LogIn, LogOut, ShieldCheck, Trophy, User } from "lucide-react";
 import { logoutAction, setLocaleAction } from "@/app/actions/auth";
-import { Avatar, KolamMark } from "./brand";
+import { Avatar, BrandMark } from "./brand";
 import { useLocale, useT } from "./i18n-provider";
 
 type NavUser = { name: string; username?: string | null; role: string; profileImageId: string | null } | null;
@@ -49,7 +49,7 @@ export function SiteNav({ user }: { user: NavUser }) {
       <header className="sticky top-0 z-40 border-b border-line/60 bg-cream/90 backdrop-blur-xl">
         <div className="page flex h-16 items-center justify-between gap-6 sm:h-20">
           <Link href="/" className="group flex items-center gap-3 text-ink transition" aria-label="PhotoFest">
-            <KolamMark className="h-7 w-7 text-saffron transition-transform duration-300 group-hover:rotate-45" />
+            <BrandMark className="h-7 w-7 text-saffron transition-transform duration-300 group-hover:rotate-45" />
             <span className="font-display text-2xl font-semibold tracking-tight">PhotoFest</span>
           </Link>
 

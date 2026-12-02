@@ -25,7 +25,7 @@ export default async function CompetitionsPage() {
 
   return (
     <div className="page pt-10 sm:pt-16">
-      <div className="kolam-pattern relative overflow-hidden rounded-3xl border border-line/70 bg-paper/70 px-7 py-10 sm:px-12 sm:py-14">
+      <div className="photo-pattern relative overflow-hidden rounded-3xl border border-line/70 bg-paper/70 px-7 py-10 sm:px-12 sm:py-14">
         <div className="decorative-circle -top-12 -right-12 h-40 w-40 opacity-50" aria-hidden="true" />
         <p className="eyebrow text-saffron">{t("nav.competitions")}</p>
         <h1 className="mt-2 font-display text-4xl leading-[0.98] font-semibold tracking-tight text-ink sm:text-6xl">
@@ -49,7 +49,7 @@ export default async function CompetitionsPage() {
                 <div className={`relative overflow-hidden bg-ink ${i === 0 && list.length > 1 ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={c.bannerImageId ? imageUrl(c.bannerImageId, true) : "/images/kolam-hero.jpg"}
+                    src={c.bannerImageId ? imageUrl(c.bannerImageId, true) : "/images/hero-placeholder.jpg"}
                     alt=""
                     loading="lazy"
                     decoding="async"

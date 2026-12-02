@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     creator.bio?.slice(0, 180) ||
     t("profile.metaDescription", { name: creator.name, username: creator.username });
-  const image = creator.profileImageId ? `${imageUrl(creator.profileImageId)}?v=og` : "/images/kolam-hero.jpg";
+  const image = creator.profileImageId ? `${imageUrl(creator.profileImageId)}?v=og` : "/images/hero-placeholder.jpg";
 
   return {
     title,

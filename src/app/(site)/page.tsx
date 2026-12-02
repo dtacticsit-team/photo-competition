@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Heart, Share2, Trophy, Upload, UserPlus } from "lucide-react";
 import { EmptyState, SponsorStrip } from "@/components/blocks";
-import { KolamMark, StatusPill } from "@/components/brand";
+import { BrandMark, StatusPill } from "@/components/brand";
 import { Countdown, Feed } from "@/components/feed";
 import { getPhase } from "@/lib/competitions";
 import { fmtDateTime, imageUrl } from "@/lib/format";
@@ -111,7 +111,7 @@ export default async function HomePage() {
 
               {/* Overlapping Decorative Mark */}
               <div className="absolute -top-4 -right-4 hidden rounded-full border border-line bg-cream p-3.5 shadow-card sm:block">
-                <KolamMark className="h-7 w-7 text-saffron" />
+                <BrandMark className="h-7 w-7 text-saffron" />
               </div>
             </div>
           </div>
@@ -121,7 +121,7 @@ export default async function HomePage() {
 
       <div className="section-divider page" />
 
-      {/* Curated Kolam Feed */}
+      {/* Curated Photography Feed */}
       <section aria-labelledby="feed-title" className="page mt-16 sm:mt-24">
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
           <div>
@@ -153,7 +153,7 @@ export default async function HomePage() {
       </section>
 
       {/* How It Works - Warm Editorial Cards */}
-      <section aria-labelledby="how-title" className="kolam-pattern mt-24 border-y border-line/70 bg-sand/40 py-20 sm:py-28">
+      <section aria-labelledby="how-title" className="photo-pattern mt-24 border-y border-line/70 bg-sand/40 py-20 sm:py-28">
         <div className="page">
           <div className="flex flex-col justify-between gap-6 pb-10 sm:flex-row sm:items-end">
             <div>
@@ -192,7 +192,7 @@ export default async function HomePage() {
       {/* Editorial Call to Action */}
       <section className="page mt-24">
         <div className="relative overflow-hidden rounded-3xl bg-ink px-8 py-14 text-cream shadow-gallery sm:px-14 sm:py-20">
-          <div className="kolam-dots-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="photo-dots-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="eyebrow text-saffron">PhotoFest</p>

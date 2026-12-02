@@ -44,7 +44,7 @@ export default async function DashboardPage() {
   return (
     <div className="page pt-8 sm:pt-12">
       {/* Greeting Header */}
-      <section className="kolam-dots rounded-3xl border border-line/60 bg-paper/90 p-6 shadow-card sm:p-8">
+      <section className="photo-dots rounded-3xl border border-line/60 bg-paper/90 p-6 shadow-card sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <div className="rounded-2xl bg-sand/60 p-1">
@@ -118,7 +118,7 @@ export default async function DashboardPage() {
                         <img src={imageUrl(r.imageId, true)} alt={r.entryTitle ?? t("dashboard.myEntry")} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
                       </Link>
                     ) : (
-                      <div className="kolam-dots flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-line px-2 text-center text-xs text-muted">
+                      <div className="photo-dots flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-line px-2 text-center text-xs text-muted">
                         {t("dashboard.noEntry")}
                       </div>
                     )}

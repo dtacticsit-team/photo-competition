@@ -60,10 +60,10 @@ class Client {
 }
 
 const ist = (d) => new Date(d.getTime() + 5.5 * 3600e3).toISOString().slice(0, 16);
-const photo = { data: readFileSync("public/images/kolam-hero.jpg"), name: "kolam.jpg", type: "image/jpeg" };
+const photo = { data: readFileSync("public/images/hero-placeholder.jpg"), name: "photo.jpg", type: "image/jpeg" };
 const png = async (color) => sharp({ create: { width: 900, height: 900, channels: 3, background: color } }).png().toBuffer();
 const stamp = Date.now();
-const account = (n) => ({ name: `Test User ${n}`, email: `e2e-${n}-${stamp}@example.com`, phone: "9876543210", password: "kolam-pass-1", confirm: "kolam-pass-1" });
+const account = (n) => ({ name: `Test User ${n}`, email: `e2e-${n}-${stamp}@example.com`, phone: "9876543210", password: "photo-pass-1", confirm: "photo-pass-1" });
 
 // ---- Accounts -------------------------------------------------------------
 const admin = new Client();
@@ -94,16 +94,16 @@ ok(r.status === 303 && (await relog.get("/dashboard")).status === 307, "logout: 
 // Password reset (token inserted directly because no mail transport is configured here)
 const token = `e2e-token-${stamp}`;
 sql(`insert into auth_tokens (user_id, type, token_hash, expires_at) select id, 'reset', '${createHash("sha256").update(token).digest("hex")}', now() + interval '1 hour' from users where email='${account(2).email}'`);
-r = await new Client().form(`/reset-password?token=${token}`, 'name="password"', { password: "new-kolam-pass-2", confirm: "new-kolam-pass-2" });
+r = await new Client().form(`/reset-password?token=${token}`, 'name="password"', { password: "new-photo-pass-2", confirm: "new-photo-pass-2" });
 ok(r.status === 303 && r.location?.includes("reset=1"), "reset: password changed with valid token");
 ok((await u2.get("/dashboard")).status === 307, "reset: old sessions signed out");
-ok((await u2.form("/login", 'name="email"', { email: account(2).email, password: "new-kolam-pass-2" })).status === 303, "reset: new password works");
+ok((await u2.form("/login", 'name="email"', { email: account(2).email, password: "new-photo-pass-2" })).status === 303, "reset: new password works");
 r = await new Client().form(`/reset-password?token=${token}`, 'name="password"', { password: "another-pass-3", confirm: "another-pass-3" });
 ok(r.html.includes("expired or was already used"), "reset: token cannot be reused");
 
 // ---- Competition setup ----------------------------------------------------
 const now = new Date();
-const base = { title: `E2E Pongal Kolam ${stamp}`, description: "Test competition", rules: "Traditional Kolam only\nOne entry per participant", prizeInfo: "" };
+const base = { title: `E2E Nature Photo ${stamp}`, description: "Test competition", rules: "Original photography only\nOne entry per participant", prizeInfo: "" };
 r = await admin.form("/admin/competitions/new", 'name="title"', { ...base, startAt: ist(now), endAt: ist(new Date(now - 3600e3)), intent: "publish" });
 ok(r.html.includes("end must be after the start"), "competition: end-before-start rejected");
 r = await admin.form("/admin/competitions/new", 'name="title"', { ...base, startAt: ist(new Date(now - 3600e3)), endAt: ist(new Date(+now + 3600e3)), intent: "publish" }, { banner: { data: await png("#7a4a2b"), name: "banner.png", type: "image/png" } });
@@ -122,10 +122,10 @@ ok(sql(`select count(*) from registrations where competition_id='${cid}'`) === "
 
 r = await u1.form(`/competitions/${cid}/submit`, 'name="title"', { title: "Not an image" }, { image: { data: Buffer.from("this is not an image"), name: "fake.png", type: "image/png" } });
 ok(r.html.includes("Only JPG, PNG or WebP"), "submit: non-image file rejected by server-side sniffing");
-r = await u1.form(`/competitions/${cid}/submit`, 'name="title"', { title: "Lotus Kolam", description: "First entry" }, { image: { data: await png("#b5651d"), name: "one.png", type: "image/png" } });
+r = await u1.form(`/competitions/${cid}/submit`, 'name="title"', { title: "Lotus Sunrise", description: "First entry" }, { image: { data: await png("#b5651d"), name: "one.png", type: "image/png" } });
 ok(r.status === 303 && r.location?.includes("/p/"), "submit: participant 1 entry published", `${r.status}`);
 const s1 = r.location.split("/p/")[1];
-r = await u1.form(`/competitions/${cid}/submit`, 'name="title"', { title: "Lotus Kolam (edited)", description: "Replaced" }, { image: photo });
+r = await u1.form(`/competitions/${cid}/submit`, 'name="title"', { title: "Lotus Sunrise (edited)", description: "Replaced" }, { image: photo });
 ok(r.status === 303 && r.location?.endsWith(`/p/${s1}`), "submit: entry edited and image replaced, same permanent URL");
 ok(sql(`select count(*) from submissions where competition_id='${cid}'`) === "1", "submit: still exactly one entry for participant 1");
 
@@ -135,7 +135,7 @@ ok(r.status === 303, "submit: participant 2 entry published (no title)");
 const s2 = r.location.split("/p/")[1];
 
 r = await new Client().get(`/p/${s1}`);
-ok(r.html.includes('property="og:image"') && r.html.includes("Lotus Kolam (edited)"), "post: public page has Open Graph tags");
+ok(r.html.includes('property="og:image"') && r.html.includes("Lotus Sunrise (edited)"), "post: public page has Open Graph tags");
 const imageId = sql(`select image_id from submissions where id='${s1}'`);
 for (const [variant, type] of [["", "image/webp"], ["?v=thumb", "image/webp"], ["?v=og", "image/jpeg"]]) {
   const img = await fetch(`${BASE}/api/images/${imageId}${variant}`);
@@ -145,7 +145,7 @@ for (const [variant, type] of [["", "image/webp"], ["?v=thumb", "image/webp"], [
 // ---- Voting ---------------------------------------------------------------
 const [a, b, c, d] = [new Client(), new Client(), new Client(), new Client()];
 let v = await a.vote(s1, true);
-ok(v.status === 200 && v.likes === 1 && a.jar.kolam_vid, "vote: anonymous like counted, visitor cookie issued");
+ok(v.status === 200 && v.likes === 1 && a.jar.photo_vid, "vote: anonymous like counted, visitor cookie issued");
 v = await a.vote(s1, true);
 ok(v.likes === 1, "vote: duplicate like from same visitor ignored");
 v = await b.vote(s1, true);
@@ -186,10 +186,10 @@ ok(r.html.includes("Test User 1") && r.html.includes("5,000"), "results: publish
 ok((await u1.get("/dashboard")).html.includes("Rank 1"), "dashboard: participant sees final result");
 
 // ---- A second, still-open competition (also used for visual checks) --------
-r = await admin.form("/admin/competitions/new", 'name="title"', { title: `E2E Margazhi Kolam ${stamp}`, description: "Celebrate the season with your best Kolam.", rules: "Traditional Kolam only\nOne entry per participant\nJPG, PNG or WebP up to 10 MB", prizeInfo: "", startAt: ist(new Date(Date.now() - 3600e3)), endAt: ist(new Date(Date.now() + 5 * 86400e3)), intent: "publish" }, { banner: photo });
+r = await admin.form("/admin/competitions/new", 'name="title"', { title: `E2E Golden Hour ${stamp}`, description: "Celebrate the season with your best photograph.", rules: "Original photography only\nOne entry per participant\nJPG, PNG or WebP up to 10 MB", prizeInfo: "", startAt: ist(new Date(Date.now() - 3600e3)), endAt: ist(new Date(Date.now() + 5 * 86400e3)), intent: "publish" }, { banner: photo });
 const cid2 = sql(`select id from competitions where title like 'E2E Margazhi%' order by created_at desc limit 1`);
 await u1.form(`/competitions/${cid2}`, 'name="competitionId"', {});
-r = await u1.form(`/competitions/${cid2}/submit`, 'name="title"', { title: "Pongal Vazhthukkal Kolam", description: "Traditional kolam for the festival." }, { image: photo });
+r = await u1.form(`/competitions/${cid2}/submit`, 'name="title"', { title: "Golden Hour Landscape", description: "Landscape photograph for the contest." }, { image: photo });
 ok(r.status === 303, "second competition: open, registered and submitted");
 const s3 = r.location?.split("/p/")[1];
 for (let i = 0; i < 3; i++) await new Client().vote(s3, true);

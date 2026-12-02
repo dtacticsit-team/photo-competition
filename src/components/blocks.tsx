@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { imageUrl, inr } from "@/lib/format";
-import { KolamMark } from "./brand";
+import { BrandMark } from "./brand";
 
 export function EmptyState({ title, text, children }: { title: string; text: string; children?: ReactNode }) {
   return (
-    <div className="kolam-pattern rounded-3xl border border-dashed border-line bg-paper/70 px-6 py-16 text-center">
-      <KolamMark className="mx-auto h-10 w-10 text-saffron/70" />
+    <div className="photo-pattern rounded-3xl border border-dashed border-line bg-paper/70 px-6 py-16 text-center">
+      <BrandMark className="mx-auto h-10 w-10 text-saffron/70" />
       <h3 className="mt-4 text-xl font-semibold text-ink">{title}</h3>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">{text}</p>
       {children && <div className="mt-6 flex flex-wrap justify-center gap-3">{children}</div>}

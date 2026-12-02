@@ -16,7 +16,7 @@ export const APP_ID = parseAppId();
 
 /**
  * Optional cookie domain for cross-subdomain session sharing
- * (e.g. ".dtacticsit.com" for kolamfest.dtacticsit.com & photofest.dtacticsit.com).
+ * (e.g. ".dtacticsit.com" for photofest.dtacticsit.com).
  */
 export const COOKIE_DOMAIN = process.env.COOKIE_DOMAIN?.trim() || undefined;
 

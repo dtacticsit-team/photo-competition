@@ -8,7 +8,7 @@ import { sessions, users } from "@/db/schema";
 import { COOKIE_DOMAIN } from "./app-config";
 import { isHttps } from "./request";
 
-const SESSION_COOKIE = "kolam_session";
+const SESSION_COOKIE = "photo_session";
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 
 export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -48,8 +48,8 @@ export const RESERVED_USERNAMES = new Set([
   "help",
   "image",
   "images",
-  "kolam",
-  "kolamfest",
+  "photofest",
+  "photo",
   "login",
   "logout",
   "moderator",
@@ -80,7 +80,7 @@ export function isValidUsername(username: string): boolean {
 
 /**
  * Normalizes a display name into a base username candidate.
- * e.g. "Karthik G" -> "karthik_g", "வானதி" -> "kolam_artist"
+ * e.g. "Karthik G" -> "karthik_g", "வானதி" -> "photographer"
  */
 export function normalizeNameToUsername(name: string): string {
   let base = (name || "")
@@ -91,7 +91,7 @@ export function normalizeNameToUsername(name: string): string {
     .replace(/_{2,}/g, "_");
 
   if (base.length < 3) {
-    base = "kolam_artist";
+    base = "photographer";
   }
 
   if (base.length > 18) {

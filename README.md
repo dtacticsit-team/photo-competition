@@ -1,15 +1,15 @@
-# Kolam Competition Platform
+# Photography Competition Platform
 
-A mobile-first platform for traditional Kolam competitions: participants register, upload one
-Kolam, share it, and collect public likes. The most-liked entries win. English and Tamil throughout.
+A mobile-first platform for photography competitions: participants register, upload one
+photograph, share it, and collect public likes. The most-liked entries win. English and Tamil throughout.
 
 ## What's included
 
 | Area | Details |
 | --- | --- |
-| Public site | Social feed of Kolams, competition pages with countdown, live leaderboard, post pages with WhatsApp / Facebook / copy-link sharing and Open Graph previews, winners page, sponsors |
+| Public site | Social feed of photographs, competition pages with countdown, live leaderboard, post pages with WhatsApp / Facebook / copy-link sharing and Open Graph previews, winners page, sponsors |
 | Accounts | Register (name, email, mobile, password), login, logout, forgot/reset password, email verification, profile with photo |
-| Participation | Register for a competition, submit one Kolam (JPG/PNG/WebP ≤ 10 MB, previewed before publishing), edit or replace it until the deadline |
+| Participation | Register for a competition, submit one photograph (JPG/PNG/WebP ≤ 10 MB, previewed before publishing), edit or replace it until the deadline |
 | Voting | Anonymous likes, one per visitor per entry, unlike, rate limiting, burst flagging, audit trail, admin review |
 | Lifecycle | Registration, submission and voting open together at `startAt` and close together at `endAt` (server clock). Results are ranked automatically and published only after admin approval |
 | Admin | Three sections — Dashboard (stats, competition setup, winner approval, flagged votes), Sponsors, Prize settings — plus a Design references tool |
@@ -62,8 +62,8 @@ See `.env.example`. Only `DATABASE_URL` is required. In production also set:
 The admin is created from two values in `.env`:
 
 ```
-ADMIN_EMAIL=admin@kolam.test
-ADMIN_PASSWORD=Kolam-Admin-2026!     # at least 8 characters
+ADMIN_EMAIL=admin@photofest.test
+ADMIN_PASSWORD=Photo-Admin-2026!     # at least 8 characters
 ```
 
 Run `node scripts/seed-admin.mjs` once after `npx drizzle-kit push`. The script creates the account,

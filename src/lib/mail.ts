@@ -2,7 +2,7 @@ import nodemailer from "nodemailer";
 import type { Transporter } from "nodemailer";
 
 const g = globalThis as typeof globalThis & {
-  __kolamTransporter?: Transporter | null;
+  __photoTransporter?: Transporter | null;
 };
 
 /**
@@ -15,7 +15,7 @@ function getTransporter(): Transporter | null {
     return null;
   }
 
-  if (!g.__kolamTransporter) {
+  if (!g.__photoTransporter) {
     const port = Number(process.env.SMTP_PORT) || 587;
     // Support port 465 with SMTP_SECURE=true and port 587 with SMTP_SECURE=false
     const secure = process.env.SMTP_SECURE !== undefined
@@ -25,7 +25,7 @@ function getTransporter(): Transporter | null {
     const user = process.env.SMTP_USER?.trim();
     const pass = (process.env.SMTP_PASSWORD ?? process.env.SMTP_PASS)?.trim();
 
-    g.__kolamTransporter = nodemailer.createTransport({
+    g.__photoTransporter = nodemailer.createTransport({
       pool: true,
       host,
       port,
@@ -38,7 +38,7 @@ function getTransporter(): Transporter | null {
     });
   }
 
-  return g.__kolamTransporter;
+  return g.__photoTransporter;
 }
 
 /**

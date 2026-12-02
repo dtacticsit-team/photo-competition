@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t("site.title"),
       description: t("site.description"),
       locale: locale === "ta" ? "ta_IN" : "en_IN",
-      images: ["/images/kolam-hero.jpg"],
+      images: ["/images/hero-placeholder.jpg"],
     },
   };
 }

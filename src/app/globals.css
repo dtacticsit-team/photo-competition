@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* KolamFest Editorial Design System:
+/* PhotoFest Editorial Design System:
    Warm archival off-white (#F6F4EF), crisp gallery white (#FFFFFF),
    deep obsidian ink (#0B0B0A), muted slate (#6B6862), hairline borders (#E2DFD7),
    burnt terracotta accent (#C04A26), and archival bronze (#8E6A28). */
@@ -116,15 +116,15 @@
 }
 
 /* Subtle editorial grid texture */
-.kolam-dots {
+.photo-dots {
   background-image: radial-gradient(circle, rgb(11 11 10 / 0.055) 1px, transparent 1.5px);
   background-size: 28px 28px;
 }
-.kolam-dots-light {
+.photo-dots-light {
   background-image: radial-gradient(circle, rgb(255 255 255 / 0.1) 1px, transparent 1.5px);
   background-size: 28px 28px;
 }
-.kolam-pattern {
+.photo-pattern {
   background-image:
     radial-gradient(circle, rgb(192 74 38 / 0.08) 1.5px, transparent 2px),
     radial-gradient(circle, rgb(142 106 40 / 0.06) 1px, transparent 1.5px);
@@ -310,10 +310,10 @@
 }
 
 /* ───────────────────────────────────────────────
-   Kolam Pattern — Subtle Geometric SVG Background
+   Photo Pattern — Subtle Geometric SVG Background
    ─────────────────────────────────────────────── */
 
-.kolam-pattern {
+.photo-pattern {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%230b0b0a' fill-opacity='0.045'/%3E%3Ccircle cx='42' cy='14' r='1.5' fill='%230b0b0a' fill-opacity='0.045'/%3E%3Ccircle cx='14' cy='42' r='1.5' fill='%230b0b0a' fill-opacity='0.045'/%3E%3Ccircle cx='42' cy='42' r='1.5' fill='%230b0b0a' fill-opacity='0.045'/%3E%3Ccircle cx='28' cy='28' r='1.5' fill='%230b0b0a' fill-opacity='0.045'/%3E%3Cpath d='M14 14 C21 7, 35 7, 42 14' stroke='%230b0b0a' stroke-opacity='0.03' stroke-width='0.75' fill='none'/%3E%3Cpath d='M14 14 C7 21, 7 35, 14 42' stroke='%230b0b0a' stroke-opacity='0.03' stroke-width='0.75' fill='none'/%3E%3Cpath d='M42 14 C49 21, 49 35, 42 42' stroke='%230b0b0a' stroke-opacity='0.03' stroke-width='0.75' fill='none'/%3E%3Cpath d='M14 42 C21 49, 35 49, 42 42' stroke='%230b0b0a' stroke-opacity='0.03' stroke-width='0.75' fill='none'/%3E%3Cpath d='M14 14 C21 21, 21 35, 14 42' stroke='%230b0b0a' stroke-opacity='0.025' stroke-width='0.5' fill='none'/%3E%3Cpath d='M42 14 C35 21, 35 35, 42 42' stroke='%230b0b0a' stroke-opacity='0.025' stroke-width='0.5' fill='none'/%3E%3C/svg%3E");
   background-size: 56px 56px;
 }

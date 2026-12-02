@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { KolamMark } from "@/components/brand";
+import { BrandMark } from "@/components/brand";
 import { SiteNav } from "@/components/site-nav";
 import { getCurrentUser } from "@/lib/auth";
 import { getT } from "@/lib/i18n";
@@ -19,12 +19,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <main id="main" className="pb-12">
         {children}
       </main>
-      <footer className="kolam-dots-light mt-24 border-t border-saffron/30 bg-ink text-cream pb-24 md:pb-0">
+      <footer className="photo-dots-light mt-24 border-t border-saffron/30 bg-ink text-cream pb-24 md:pb-0">
         <div className="page py-16 sm:py-20">
           <div className="grid gap-12 md:grid-cols-12 md:items-start">
             <div className="space-y-4 md:col-span-5">
               <div className="flex items-center gap-3">
-                <KolamMark className="h-8 w-8 text-saffron" />
+                <BrandMark className="h-8 w-8 text-saffron" />
                 <span className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">PhotoFest</span>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-cream/65">{t("site.tagline")}</p>

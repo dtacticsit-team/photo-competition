@@ -28,7 +28,7 @@ async function load(id: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await load((await params).id);
   if (!c) return {};
-  const image = c.bannerImageId ? `${imageUrl(c.bannerImageId)}?v=og` : "/images/kolam-hero.jpg";
+  const image = c.bannerImageId ? `${imageUrl(c.bannerImageId)}?v=og` : "/images/hero-placeholder.jpg";
   const description = c.description.slice(0, 180) || undefined;
   return { title: c.title, description, openGraph: { title: c.title, description, images: [image] } };
 }
@@ -89,7 +89,7 @@ export default async function CompetitionPage({ params }: Props) {
       <div className="page pt-5 sm:pt-8">
         <div className="relative isolate overflow-hidden rounded-2xl bg-navy-deep text-white shadow-gallery">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={c.bannerImageId ? imageUrl(c.bannerImageId) : "/images/kolam-hero.jpg"} alt="" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+          <img src={c.bannerImageId ? imageUrl(c.bannerImageId) : "/images/hero-placeholder.jpg"} alt="" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/60 to-ink/20" />
           <div className="rise-in flex min-h-[17rem] flex-col items-start justify-end p-6 sm:min-h-[22rem] sm:p-10">
             <StatusPill phase={phase} label={t(`status.${phase}`)} />
